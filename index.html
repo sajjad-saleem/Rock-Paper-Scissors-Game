@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rock Paper Scissors</title>
+</head>
+<body>
+  <h1>Rock Paper Scissors Game</h1>
+  <p>Your choice: 
+    <button onclick="play('rock')">Rock</button>
+    <button onclick="play('paper')">Paper</button>
+    <button onclick="play('scissors')">Scissors</button>
+  </p>
+  <p id="result">Make your move!</p>
+  <p>My Score: <span id="myScore">0</span> | Robot Score: <span id="robotScore">0</span></p>
+
+  <script>
+    
+
+    var myScore = 0;
+    var robotScore = 0;
+    const move = ['rock', 'paper', 'scissors'];
+
+    function play(ourMove) {
+        
+
+      const robotMove = move[Math.floor(Math.random() * 3)];
+      var result = '';
+
+      if (ourMove === robotMove) {
+        result = `It's a tie! You both chose ${ourMove}.`;
+      } else if (
+        ourMove === 'rock' && robotMove === 'scissors' || ourMove === 'paper' && robotMove === 'rock' || ourMove === 'scissors' && robotMove === 'paper'
+      ) {
+        myScore++;
+        result = `You win! ${ourMove} beats ${robotMove}.`;
+      } else {
+        robotScore++;
+        result = `You lose! ${robotMove} beats ${ourMove}.`;
+      }
+
+       document.getElementById('result').textContent = result;
+      document.getElementById('myScore').textContent=myScore;
+      document.getElementById('robotScore').textContent=robotScore;
+    }
+  </script>
+</body>
+</html>
